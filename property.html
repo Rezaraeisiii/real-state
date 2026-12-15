@@ -5,8 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>جزئیات ملک | املاک پارسیا</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Tahoma,sans-serif;
@@ -14,70 +16,81 @@ body{
  color:#172b45;
  line-height:2;
 }
+
 header{
  background:#102f4d;
  color:white;
- padding:22px 6%;
+ padding:20px 6%;
  display:flex;
  justify-content:space-between;
  align-items:center;
  flex-wrap:wrap;
- gap:12px;
 }
+
 header h2{margin:0}
-header a{color:white;text-decoration:none}
-.container{max-width:1050px;margin:35px auto;padding:0 16px}
+
+header a{
+ color:white;
+ text-decoration:none;
+}
+
+.container{
+ max-width:950px;
+ margin:35px auto;
+ padding:0 16px;
+}
+
 .back{
  display:inline-block;
  color:#17649b;
  text-decoration:none;
  margin-bottom:18px;
 }
+
 .card{
  background:white;
  border-radius:18px;
  overflow:hidden;
  box-shadow:0 5px 25px #152b4510;
 }
+
 .gallery{
  background:#dce9f5;
- min-height:270px;
+ min-height:260px;
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:95px;
+ font-size:100px;
 }
+
 .content{padding:25px}
-h1{font-size:25px;margin-top:0}
+
+h1{font-size:25px}
+
 .location{color:#778494}
+
 .price{
  color:#17649b;
- font-size:24px;
+ font-size:23px;
  font-weight:bold;
- margin:22px 0;
+ margin:20px 0;
 }
-.details{
+
+.details,.features{
  display:grid;
  grid-template-columns:repeat(2,1fr);
  gap:12px;
- margin:25px 0;
+ margin:20px 0;
 }
-.detail{
+
+.detail,.feature{
  background:#f1f5fa;
- padding:14px;
+ padding:13px;
  border-radius:10px;
 }
-h3{margin-top:30px}
-.features{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.feature{
- background:#f5f7fa;
- padding:12px;
- border-radius:9px;
-}
+
+.description{margin-top:25px}
+
 .contact{
  background:#102f4d;
  color:white;
@@ -86,15 +99,16 @@ h3{margin-top:30px}
  margin-top:28px;
  text-align:center;
 }
-.contact p{color:#e0eaf4}
+
 .contact a{
  display:inline-block;
  background:#2475ad;
  color:white;
  text-decoration:none;
- padding:12px 30px;
+ padding:10px 28px;
  border-radius:9px;
 }
+
 footer{
  text-align:center;
  padding:25px;
@@ -102,64 +116,58 @@ footer{
  color:white;
  margin-top:40px;
 }
+
 @media(max-width:600px){
- header{flex-direction:column;text-align:center}
+ header{flex-direction:column;gap:10px}
  .details,.features{grid-template-columns:1fr}
  .content{padding:18px}
  h1{font-size:21px}
- .gallery{min-height:210px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
 <h2>🏡 املاک پارسیا</h2>
-<a href="index.html">بازگشت به صفحه اصلی</a>
+<a href="index.html">صفحه اصلی</a>
 </header>
 
 <main class="container">
+
 <a class="back" href="index.html">← بازگشت به آگهی‌ها</a>
 
 <div class="card">
-<div class="gallery">🏡</div>
+
+<div class="gallery" id="image">🏡</div>
 
 <div class="content">
-<h1>آپارتمان ۱۲۰ متری در معالی‌آباد</h1>
-<p class="location">📍 شیراز، معالی‌آباد</p>
 
-<div class="price">۸ میلیارد تومان</div>
+<h1 id="title"></h1>
+
+<p class="location" id="location"></p>
+
+<div class="price" id="price"></div>
 
 <h3>مشخصات ملک</h3>
-<div class="details">
-<div class="detail">📐 متراژ: ۱۲۰ متر</div>
-<div class="detail">🛏️ اتاق خواب: ۳</div>
-<div class="detail">🚗 پارکینگ: دارد</div>
-<div class="detail">🛗 آسانسور: دارد</div>
-<div class="detail">🏢 طبقه: ۳</div>
-<div class="detail">📄 وضعیت: سند رسمی</div>
-</div>
+
+<div class="details" id="details"></div>
 
 <h3>امکانات و ویژگی‌ها</h3>
-<div class="features">
-<div class="feature">✅ پارکینگ اختصاصی</div>
-<div class="feature">✅ آسانسور</div>
-<div class="feature">✅ نورگیری مناسب</div>
-<div class="feature">✅ دسترسی مناسب به امکانات شهری</div>
-</div>
 
+<div class="features" id="features"></div>
+
+<div class="description">
 <h3>توضیحات ملک</h3>
-<p>
-این آپارتمان در محله معالی‌آباد شیراز قرار دارد.
-دارای سه اتاق خواب و امکانات مناسب برای سکونت خانوادگی است.
-برای دریافت اطلاعات بیشتر با مشاوران املاک پارسیا تماس بگیرید.
-</p>
+<p id="description"></p>
+</div>
 
 <div class="contact">
 <h3>درخواست بازدید و اطلاعات بیشتر</h3>
 <p>برای هماهنگی بازدید با مشاوران املاک پارسیا در ارتباط باشید.</p>
 <a href="index.html#contact">اطلاعات تماس</a>
 </div>
+
 </div>
 </div>
 </main>
@@ -169,6 +177,110 @@ footer{
 <br>
 Parsia Real Estate © 2026
 </footer>
+
+<script>
+
+const properties = {
+
+1:{
+ title:"آپارتمان ۱۲۰ متری",
+ location:"📍 شیراز، معالی‌آباد",
+ image:"🏢",
+ price:"۸ میلیارد تومان",
+ details:[
+ "📐 متراژ: ۱۲۰ متر",
+ "🛏️ تعداد خواب: ۳",
+ "🚗 پارکینگ: دارد",
+ "🛗 آسانسور: دارد",
+ "🏢 طبقه: ۳",
+ "📄 سند: رسمی"
+ ],
+ features:[
+ "پارکینگ اختصاصی",
+ "آسانسور",
+ "نورگیری مناسب",
+ "موقعیت مناسب شهری"
+ ],
+ description:"آپارتمان ۱۲۰ متری در محله معالی‌آباد شیراز با سه اتاق خواب و امکانات مناسب."
+},
+
+2:{
+ title:"آپارتمان ۹۰ متری",
+ location:"📍 شیراز، فرهنگ‌شهر",
+ image:"🏢",
+ price:"۵۰۰ میلیون تومان رهن | ۱۵ میلیون تومان اجاره",
+ details:[
+ "📐 متراژ: ۹۰ متر",
+ "🛏️ تعداد خواب: ۲",
+ "🚗 پارکینگ: دارد",
+ "📦 انباری: دارد",
+ "📍 محله: فرهنگ‌شهر"
+ ],
+ features:[
+ "پارکینگ",
+ "انباری",
+ "دو اتاق خواب",
+ "موقعیت مناسب در فرهنگ‌شهر"
+ ],
+ description:"آپارتمان ۹۰ متری در محله فرهنگ‌شهر شیراز، دارای دو اتاق خواب، پارکینگ و انباری. مناسب اجاره."
+},
+
+3:{
+ title:"ویلای ۲۵۰ متری",
+ location:"📍 شیراز، قصرالدشت",
+ image:"🏡",
+ price:"۲۲ میلیارد تومان",
+ details:[
+ "📐 متراژ: ۲۵۰ متر",
+ "🛏️ تعداد خواب: ۴",
+ "🌳 حیاط: اختصاصی",
+ "🚗 پارکینگ: دارد",
+ "📍 محله: قصرالدشت"
+ ],
+ features:[
+ "حیاط اختصاصی",
+ "پارکینگ",
+ "چهار اتاق خواب",
+ "فضای مناسب خانوادگی"
+ ],
+ description:"ویلای ۲۵۰ متری در محله قصرالدشت شیراز، دارای چهار اتاق خواب، حیاط اختصاصی و پارکینگ."
+}
+
+};
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+const property = properties[id];
+
+if(property){
+
+ document.title = property.title + " | املاک پارسیا";
+
+ document.getElementById("title").textContent=property.title;
+ document.getElementById("location").textContent=property.location;
+ document.getElementById("image").textContent=property.image;
+ document.getElementById("price").textContent=property.price;
+ document.getElementById("description").textContent=property.description;
+
+ document.getElementById("details").innerHTML=
+ property.details.map(item=>'<div class="detail">'+item+'</div>').join("");
+
+ document.getElementById("features").innerHTML=
+ property.features.map(item=>'<div class="feature">✅ '+item+'</div>').join("");
+
+}else{
+
+ document.getElementById("title").textContent="ملک موردنظر پیدا نشد";
+ document.getElementById("location").textContent="لطفاً به صفحه اصلی بازگردید.";
+ document.getElementById("price").textContent="";
+ document.getElementById("details").innerHTML="";
+ document.getElementById("features").innerHTML="";
+ document.getElementById("description").textContent="";
+ document.getElementById("image").textContent="🏡";
+
+}
+
+</script>
 
 </body>
 </html>
