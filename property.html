@@ -1,285 +1,382 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جزئیات ملک | املاک پارسیا</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جزئیات ملک | املاک پارسیا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-*{box-sizing:border-box}
+  <style>
+    :root {
+      --navy: #142d43;
+      --cream: #f6f3ed;
+      --gold: #b69a70;
+      --muted: #777;
+      --white: #fff;
+    }
 
-body{
- margin:0;
- font-family:Tahoma,sans-serif;
- background:#f3f6fb;
- color:#172b45;
- line-height:2;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-header{
- background:#102f4d;
- color:white;
- padding:20px 6%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
-}
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.8;
+    }
 
-header h2{margin:0}
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-header a{
- color:white;
- text-decoration:none;
-}
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 17px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-.container{
- max-width:950px;
- margin:35px auto;
- padding:0 16px;
-}
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--gold);
+    }
 
-.back{
- display:inline-block;
- color:#17649b;
- text-decoration:none;
- margin-bottom:18px;
-}
+    .back {
+      font-size: 14px;
+      color: white;
+    }
 
-.card{
- background:white;
- border-radius:18px;
- overflow:hidden;
- box-shadow:0 5px 25px #152b4510;
-}
+    .container {
+      max-width: 1120px;
+      margin: 45px auto;
+      padding: 0 22px;
+    }
 
-.gallery{
- background:#dce9f5;
- min-height:260px;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:100px;
-}
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
 
-.content{padding:25px}
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
 
-h1{font-size:25px}
+    h1 {
+      font-size: clamp(24px, 4vw, 35px);
+      font-weight: 800;
+    }
 
-.location{color:#778494}
+    .tag {
+      background: #e9dfcf;
+      color: #806541;
+      padding: 7px 17px;
+      border-radius: 30px;
+      font-size: 13px;
+    }
 
-.price{
- color:#17649b;
- font-size:23px;
- font-weight:bold;
- margin:20px 0;
-}
+    .gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      height: 410px;
+      margin-bottom: 35px;
+    }
 
-.details,.features{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- margin:20px 0;
-}
+    .main-photo, .side-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 13px;
+    }
 
-.detail,.feature{
- background:#f1f5fa;
- padding:13px;
- border-radius:10px;
-}
+    .side-gallery {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      min-height: 0;
+    }
 
-.description{margin-top:25px}
+    .content {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 25px;
+      align-items: start;
+    }
 
-.contact{
- background:#102f4d;
- color:white;
- padding:25px;
- border-radius:15px;
- margin-top:28px;
- text-align:center;
-}
+    .panel {
+      background: white;
+      border-radius: 16px;
+      padding: 27px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 25px rgba(20,45,67,.04);
+    }
 
-.contact a{
- display:inline-block;
- background:#2475ad;
- color:white;
- text-decoration:none;
- padding:10px 28px;
- border-radius:9px;
-}
+    h2 {
+      font-size: 20px;
+      margin-bottom: 17px;
+    }
 
-footer{
- text-align:center;
- padding:25px;
- background:#102f4d;
- color:white;
- margin-top:40px;
-}
+    .description {
+      color: #666;
+      font-size: 14px;
+      line-height: 2.2;
+    }
 
-@media(max-width:600px){
- header{flex-direction:column;gap:10px}
- .details,.features{grid-template-columns:1fr}
- .content{padding:18px}
- h1{font-size:21px}
-}
-</style>
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .feature {
+      background: var(--cream);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .feature span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .feature strong {
+      font-size: 16px;
+    }
+
+    .price-card {
+      background: var(--navy);
+      color: white;
+      border-radius: 16px;
+      padding: 27px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .price-label {
+      color: #d3c3a9;
+      font-size: 13px;
+    }
+
+    .price {
+      color: var(--gold);
+      font-size: 25px;
+      font-weight: 800;
+      margin: 8px 0 22px;
+    }
+
+    .contact-btn {
+      display: block;
+      text-align: center;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 13px;
+      border-radius: 9px;
+      font-weight: 700;
+      margin-top: 15px;
+    }
+
+    .home-btn {
+      display: inline-block;
+      margin-top: 15px;
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      background: var(--navy);
+      color: #ddd;
+      padding: 25px;
+      font-size: 13px;
+      margin-top: 60px;
+    }
+
+    @media(max-width: 750px) {
+      .gallery {
+        height: 290px;
+        grid-template-columns: 1fr;
+      }
+
+      .side-gallery {
+        display: none;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .price-card {
+        position: static;
+      }
+
+      .container {
+        margin-top: 28px;
+      }
+
+      .panel {
+        padding: 21px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-<h2>🏡 املاک پارسیا</h2>
-<a href="index.html">صفحه اصلی</a>
+<header class="topbar">
+  <a href="index.html" class="logo">پارسیـا</a>
+  <a href="index.html" class="back">← بازگشت به صفحه اصلی</a>
 </header>
 
 <main class="container">
 
-<a class="back" href="index.html">← بازگشت به آگهی‌ها</a>
+  <div class="breadcrumb">خانه / املاک / جزئیات ملک</div>
 
-<div class="card">
+  <div class="heading">
+    <h1 id="title">در حال بارگذاری...</h1>
+    <span class="tag" id="type"></span>
+  </div>
 
-<div class="gallery" id="image">🏡</div>
+  <section class="gallery">
+    <img id="photo1" class="main-photo" src="" alt="تصویر اصلی ملک">
+    <div class="side-gallery">
+      <img id="photo2" class="side-photo" src="" alt="نمای دوم ملک">
+      <img id="photo3" class="side-photo" src="" alt="نمای سوم ملک">
+    </div>
+  </section>
 
-<div class="content">
+  <section class="content">
 
-<h1 id="title"></h1>
+    <div>
+      <div class="panel">
+        <h2>درباره این ملک</h2>
+        <p class="description" id="description"></p>
+      </div>
 
-<p class="location" id="location"></p>
+      <div class="panel">
+        <h2>مشخصات ملک</h2>
+        <div class="features" id="features"></div>
+      </div>
+    </div>
 
-<div class="price" id="price"></div>
+    <aside class="price-card">
+      <p class="price-label">قیمت / شرایط معامله</p>
+      <div class="price" id="price"></div>
+      <p style="color:#ddd;font-size:13px">
+        برای دریافت اطلاعات بیشتر و هماهنگی بازدید با مشاوران املاک پارسیا تماس بگیرید.
+      </p>
+      <a href="index.html#properties" class="contact-btn">مشاهده سایر املاک</a>
+      <a href="index.html" class="home-btn">بازگشت به صفحه اصلی ←</a>
+    </aside>
 
-<h3>مشخصات ملک</h3>
-
-<div class="details" id="details"></div>
-
-<h3>امکانات و ویژگی‌ها</h3>
-
-<div class="features" id="features"></div>
-
-<div class="description">
-<h3>توضیحات ملک</h3>
-<p id="description"></p>
-</div>
-
-<div class="contact">
-<h3>درخواست بازدید و اطلاعات بیشتر</h3>
-<p>برای هماهنگی بازدید با مشاوران املاک پارسیا در ارتباط باشید.</p>
-<a href="index.html#contact">اطلاعات تماس</a>
-</div>
-
-</div>
-</div>
+  </section>
 </main>
 
 <footer>
-املاک پارسیا | شیراز
-<br>
-Parsia Real Estate © 2026
+  املاک پارسیا | انتخابی مطمئن برای آینده‌ای بهتر
 </footer>
 
 <script>
+  const properties = {
+    1: {
+      title: "آپارتمان لوکس در معالی‌آباد",
+      type: "فروش آپارتمان",
+      price: "۸ میلیارد تومان",
+      description: "آپارتمانی خوش‌نقشه و مناسب سکونت در منطقه معالی‌آباد شیراز، با سه اتاق خواب و امکانات مناسب.",
+      features: [
+        ["متراژ", "۱۲۰ متر"],
+        ["تعداد خواب", "۳ خواب"],
+        ["پارکینگ", "دارد"],
+        ["آسانسور", "دارد"],
+        ["طبقه", "۳"],
+        ["نوع سند", "رسمی"]
+      ],
+      images: [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1100",
+        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800",
+        "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800"
+      ]
+    },
 
-const properties = {
+    2: {
+      title: "آپارتمان شیک در فرهنگ‌شهر",
+      type: "رهن و اجاره",
+      price: "۵۰۰ میلیون رهن + ۱۵ میلیون اجاره",
+      description: "واحدی مناسب در فرهنگ‌شهر شیراز با دو اتاق خواب، پارکینگ و انباری؛ گزینه‌ای مناسب برای سکونت خانوادگی.",
+      features: [
+        ["متراژ", "۹۰ متر"],
+        ["تعداد خواب", "۲ خواب"],
+        ["پارکینگ", "دارد"],
+        ["انباری", "دارد"],
+        ["نوع معامله", "رهن و اجاره"]
+      ],
+      images: [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1100",
+        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800",
+        "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800"
+      ]
+    },
 
-1:{
- title:"آپارتمان ۱۲۰ متری",
- location:"📍 شیراز، معالی‌آباد",
- image:"🏢",
- price:"۸ میلیارد تومان",
- details:[
- "📐 متراژ: ۱۲۰ متر",
- "🛏️ تعداد خواب: ۳",
- "🚗 پارکینگ: دارد",
- "🛗 آسانسور: دارد",
- "🏢 طبقه: ۳",
- "📄 سند: رسمی"
- ],
- features:[
- "پارکینگ اختصاصی",
- "آسانسور",
- "نورگیری مناسب",
- "موقعیت مناسب شهری"
- ],
- description:"آپارتمان ۱۲۰ متری در محله معالی‌آباد شیراز با سه اتاق خواب و امکانات مناسب."
-},
+    3: {
+      title: "ویلای اختصاصی در قصرالدشت",
+      type: "فروش ویلا",
+      price: "۲۲ میلیارد تومان",
+      description: "ویلایی بزرگ و خوش‌ساخت در منطقه قصرالدشت شیراز، دارای حیاط اختصاصی، پارکینگ و فضای مناسب زندگی.",
+      features: [
+        ["متراژ", "۲۵۰ متر"],
+        ["تعداد خواب", "۴ خواب"],
+        ["حیاط", "اختصاصی"],
+        ["پارکینگ", "دارد"],
+        ["نوع ملک", "ویلا"]
+      ],
+      images: [
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1100",
+        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800",
+        "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800"
+      ]
+    }
+  };
 
-2:{
- title:"آپارتمان ۹۰ متری",
- location:"📍 شیراز، فرهنگ‌شهر",
- image:"🏢",
- price:"۵۰۰ میلیون تومان رهن | ۱۵ میلیون تومان اجاره",
- details:[
- "📐 متراژ: ۹۰ متر",
- "🛏️ تعداد خواب: ۲",
- "🚗 پارکینگ: دارد",
- "📦 انباری: دارد",
- "📍 محله: فرهنگ‌شهر"
- ],
- features:[
- "پارکینگ",
- "انباری",
- "دو اتاق خواب",
- "موقعیت مناسب در فرهنگ‌شهر"
- ],
- description:"آپارتمان ۹۰ متری در محله فرهنگ‌شهر شیراز، دارای دو اتاق خواب، پارکینگ و انباری. مناسب اجاره."
-},
+  const id = new URLSearchParams(window.location.search).get("id");
+  const property = properties[id];
 
-3:{
- title:"ویلای ۲۵۰ متری",
- location:"📍 شیراز، قصرالدشت",
- image:"🏡",
- price:"۲۲ میلیارد تومان",
- details:[
- "📐 متراژ: ۲۵۰ متر",
- "🛏️ تعداد خواب: ۴",
- "🌳 حیاط: اختصاصی",
- "🚗 پارکینگ: دارد",
- "📍 محله: قصرالدشت"
- ],
- features:[
- "حیاط اختصاصی",
- "پارکینگ",
- "چهار اتاق خواب",
- "فضای مناسب خانوادگی"
- ],
- description:"ویلای ۲۵۰ متری در محله قصرالدشت شیراز، دارای چهار اتاق خواب، حیاط اختصاصی و پارکینگ."
-}
+  if (property) {
+    document.title = property.title + " | املاک پارسیا";
+    document.getElementById("title").textContent = property.title;
+    document.getElementById("type").textContent = property.type;
+    document.getElementById("price").textContent = property.price;
+    document.getElementById("description").textContent = property.description;
 
-};
+    property.images.forEach((image, index) => {
+      document.getElementById("photo" + (index + 1)).src = image;
+    });
 
-const params = new URLSearchParams(window.location.search);
-const id = params.get("id");
-const property = properties[id];
-
-if(property){
-
- document.title = property.title + " | املاک پارسیا";
-
- document.getElementById("title").textContent=property.title;
- document.getElementById("location").textContent=property.location;
- document.getElementById("image").textContent=property.image;
- document.getElementById("price").textContent=property.price;
- document.getElementById("description").textContent=property.description;
-
- document.getElementById("details").innerHTML=
- property.details.map(item=>'<div class="detail">'+item+'</div>').join("");
-
- document.getElementById("features").innerHTML=
- property.features.map(item=>'<div class="feature">✅ '+item+'</div>').join("");
-
-}else{
-
- document.getElementById("title").textContent="ملک موردنظر پیدا نشد";
- document.getElementById("location").textContent="لطفاً به صفحه اصلی بازگردید.";
- document.getElementById("price").textContent="";
- document.getElementById("details").innerHTML="";
- document.getElementById("features").innerHTML="";
- document.getElementById("description").textContent="";
- document.getElementById("image").textContent="🏡";
-
-}
-
+    document.getElementById("features").innerHTML =
+      property.features.map(item =>
+        `<div class="feature"><span>${item[0]}</span><strong>${item[1]}</strong></div>`
+      ).join("");
+  } else {
+    document.getElementById("title").textContent = "ملک مورد نظر پیدا نشد";
+    document.getElementById("type").textContent = "خطا";
+    document.getElementById("description").textContent =
+      "لطفاً از صفحه اصلی یکی از آگهی‌ها را انتخاب کنید.";
+    document.getElementById("features").innerHTML = "";
+    document.getElementById("price").textContent = "—";
+  }
 </script>
 
 </body>
