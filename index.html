@@ -814,34 +814,59 @@ Parsia Real Estate © 2026
 <script>
 function filterProperties(){
 
- const type=document.getElementById("type").value;
- const area=document.getElementById("area").value;
- const kind=document.getElementById("kind").value;
+  const type = document.getElementById("type").value;
+  const area = document.getElementById("area").value;
+  const kind = document.getElementById("kind").value;
 
- const cards=document.querySelectorAll(".property-card");
- let count=0;
+  const minValue = document.getElementById("minPrice").value;
+  const maxValue = document.getElementById("maxPrice").value;
 
- cards.forEach(card=>{
+  const minPrice = minValue === "" ? null : Number(minValue);
+  const maxPrice = maxValue === "" ? null : Number(maxValue);
 
-  const matchType=type==="all"||card.dataset.type===type;
-  const matchArea=area==="all"||card.dataset.area===area;
-  const matchKind=kind==="all"||card.dataset.kind===kind;
+  const cards = document.querySelectorAll(".property-card");
+  let count = 0;
 
-  if(matchType&&matchArea&&matchKind){
-   card.style.display="block";
-   count++;
-  }else{
-   card.style.display="none";
-  }
+  cards.forEach(card => {
 
- });
+    const matchType =
+      type === "all" || card.dataset.type === type;
 
- document.getElementById("emptyMessage").style.display=
- count===0?"block":"none";
+    const matchArea =
+      area === "all" || card.dataset.area === area;
 
- document.getElementById("properties").scrollIntoView({
-  behavior:"smooth"
- });
+    const matchKind =
+      kind === "all" || card.dataset.kind === kind;
+
+    const price = Number(card.dataset.price);
+
+    const matchMin =
+      minPrice === null || price >= minPrice;
+
+    const matchMax =
+      maxPrice === null || price <= maxPrice;
+
+    if (
+      matchType &&
+      matchArea &&
+      matchKind &&
+      matchMin &&
+      matchMax
+    ) {
+      card.style.display = "block";
+      count++;
+    } else {
+      card.style.display = "none";
+    }
+
+  });
+
+  document.getElementById("emptyMessage").style.display =
+    count === 0 ? "block" : "none";
+
+  document.getElementById("properties").scrollIntoView({
+    behavior: "smooth"
+  });
 
 }
 </script>
