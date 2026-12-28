@@ -323,6 +323,17 @@ document.getElementById("propertyForm").addEventListener("submit",function(event
 
   this.reset();
 });
+  document.getElementById("propertyImage").addEventListener("change", function() {
+  const preview = document.getElementById("imagePreview");
+
+  if (this.files && this.files[0]) {
+    preview.src = URL.createObjectURL(this.files[0]);
+    preview.style.display = "block";
+  } else {
+    preview.style.display = "none";
+    preview.removeAttribute("src");
+  }
+});
 </script>
 
 </body>
