@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثبت آگهی ملک | املاک پارسیا</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#142d43;
+  --gold:#b69a70;
+  --cream:#f6f3ed;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  font-family:'Vazirmatn',sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:20px;
+}
+
+.header-inner {
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:800;
+}
+
+.logo small {
+  display:block;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--gold);
+}
+
+header a {
+  color:white;
+  text-decoration:none;
+}
+
+main {
+  max-width:850px;
+  margin:45px auto;
+  padding:0 18px;
+}
+
+.intro {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.intro span {
+  color:var(--gold);
+  font-size:13px;
+  font-weight:700;
+}
+
+.intro h1 {
+  font-size:30px;
+  margin:10px 0;
+}
+
+.intro p {
+  color:#777;
+}
+
+.form-card {
+  background:white;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 10px 35px #142d4310;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.field.full {
+  grid-column:1/-1;
+}
+
+label {
+  font-size:14px;
+  font-weight:600;
+}
+
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #e1e1e1;
+  border-radius:9px;
+  font-family:inherit;
+  font-size:14px;
+  background:#fff;
+  color:var(--navy);
+}
+
+input:focus,select:focus,textarea:focus {
+  outline:1px solid var(--gold);
+  border-color:var(--gold);
+}
+
+textarea {
+  min-height:110px;
+  resize:vertical;
+}
+
+.photo-box {
+  border:2px dashed #d6c6aa;
+  padding:22px;
+  border-radius:10px;
+  text-align:center;
+  color:#777;
+}
+
+.photo-box input {
+  border:0;
+  margin-top:10px;
+}
+
+.submit-btn {
+  width:100%;
+  margin-top:25px;
+  padding:15px;
+  border:0;
+  border-radius:9px;
+  background:var(--navy);
+  color:white;
+  font-family:inherit;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.submit-btn:hover {
+  background:#203f57;
+}
+
+#result {
+  display:none;
+  margin-top:20px;
+  padding:15px;
+  border-radius:9px;
+  background:#edf7ef;
+  color:#24733b;
+  text-align:center;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  background:var(--navy);
+  color:white;
+  font-size:13px;
+}
+
+@media(max-width:600px) {
+  .form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .field.full {
+    grid-column:auto;
+  }
+
+  .form-card {
+    padding:20px;
+  }
+
+  .intro h1 {
+    font-size:24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html">
+      <div class="logo">
+        املاک پارسیا
+        <small>REAL ESTATE</small>
+      </div>
+    </a>
+    <a href="index.html">بازگشت به صفحه اصلی ←</a>
+  </div>
+</header>
+
+<main>
+
+  <div class="intro">
+    <span>PARSIYA REAL ESTATE</span>
+    <h1>ثبت آگهی ملک جدید</h1>
+    <p>مشخصات ملک خود را وارد کنید تا آگهی شما آماده بررسی شود.</p>
+  </div>
+
+  <div class="form-card">
+
+    <form id="propertyForm">
+
+      <div class="form-grid">
+
+        <div class="field full">
+          <label>عنوان آگهی</label>
+          <input type="text" placeholder="مثلاً آپارتمان مدرن در معالی‌آباد" required>
+        </div>
+
+        <div class="field">
+          <label>نوع معامله</label>
+          <select required>
+            <option value="">انتخاب کنید</option>
+            <option>فروش</option>
+            <option>اجاره</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>نوع ملک</label>
+          <select required>
+            <option value="">انتخاب کنید</option>
+            <option>آپارتمان</option>
+            <option>ویلا</option>
+            <option>زمین</option>
+            <option>مغازه</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>محله</label>
+          <input type="text" placeholder="نام محله" required>
+        </div>
+
+        <div class="field">
+          <label>متراژ (متر مربع)</label>
+          <input type="number" min="1" placeholder="مثلاً 120" required>
+        </div>
+
+        <div class="field">
+          <label>تعداد اتاق خواب</label>
+          <input type="number" min="0" placeholder="مثلاً 3">
+        </div>
+
+        <div class="field">
+          <label>قیمت یا مبلغ رهن (تومان)</label>
+          <input type="number" min="0" placeholder="مبلغ را وارد کنید" required>
+        </div>
+
+        <div class="field">
+          <label>شماره تماس مالک</label>
+          <input type="tel" placeholder="09xxxxxxxxx" required>
+        </div>
+
+        <div class="field full">
+          <label>توضیحات ملک</label>
+          <textarea placeholder="امکانات و ویژگی‌های ملک را بنویسید..."></textarea>
+        </div>
+
+        <div class="field full">
+          <label>تصویر ملک</label>
+          <div class="photo-box">
+            انتخاب تصویر ملک
+            <input type="file" accept="image/*">
+          </div>
+        </div>
+
+      </div>
+
+      <button type="submit" class="submit-btn">
+        ثبت آگهی
+      </button>
+
+      <div id="result">
+        اطلاعات آگهی به‌صورت آزمایشی ثبت شد و آماده بررسی است.
+      </div>
+
+    </form>
+
+  </div>
+
+</main>
+
+<footer>
+  © املاک پارسیا | طراحی و توسعه با هدف ارائه خدمات ملکی
+</footer>
+
+<script>
+document.getElementById("propertyForm").addEventListener("submit",function(event) {
+  event.preventDefault();
+
+  document.getElementById("result").style.display="block";
+
+  this.reset();
+});
+</script>
+
+</body>
+</html>
