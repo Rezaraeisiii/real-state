@@ -926,5 +926,17 @@ mainMenu.querySelectorAll("a").forEach(link => {
   });
 });
 </script>
+ <script>
+document.getElementById("requestForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("requestMessage").textContent =
+    "درخواست شما با موفقیت ثبت شد. از همراهی شما سپاسگزاریم.";
+
+  document.getElementById("requestMessage").style.color = "#16803c";
+
+  this.reset();
+});
+ </script>
 </body>
 </html>
